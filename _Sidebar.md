@@ -1,5 +1,5 @@
 **Getting Started** 
-* [Home](getting-started)
+* [Home](Getting-Started!)
    * [Credentials](credentials)
 
 **Kotlin**
