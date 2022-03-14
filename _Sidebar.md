@@ -4,3 +4,5 @@
 
 **Kotlin**
 * [Android Code Style](Android-Code-Style)
+
+**Git Flow**
