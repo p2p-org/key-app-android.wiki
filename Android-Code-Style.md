@@ -104,6 +104,13 @@ fun setServerPort(value: String) {
     } catch (e: NumberFormatException) {
         Timber.e(e, "Error parsing integer")
     }
+    // or
+    kotlin.runCatching {
+	    serverPort = Integer.parseInt(value)
+	}
+	    .onFailure { e ->
+		    Timber.e(e, "Error parsing integer")
+		}
 }
 ```
 
@@ -147,16 +154,18 @@ Fields should be defined at the __top of the file__ and they should follow the n
 * Static final fields (constants) are ALL_CAPS_WITH_UNDERSCORES.
 * Companion object should be place at the top of the class
 * Some common static variables should be place above the class
+* Public static variables should be places in companion object
 
 Example:
 
 ```run-kotlin
-private const val EXTRA_VALUE = "EXTRA_VALUE"
-
+private const val EXTRA_VALUE = "EXTRA_VALUE" // good
+const val EXTRA_VALUE_2 = "EXTRA_VALUE_2" // don't do this!
 class MyClass {
 
-    сompanion object {
-        private const val DELAY_IN_MS = 500L
+    companion object {
+        const val DELAY_IN_MS = 500L
+		const val EXTRA_VALUE_2 = "EXTRA_VALUE_2" // good
     }
 
     // do smth
@@ -205,14 +214,50 @@ Braces around the statements are required unless the condition and the body fit 
 If the condition and the body fit on one line and that line is shorter than the max line length, then braces are not required, e.g.
 
 ```run-kotlin
-if (condition) body();
+// good
+if (condition) body() else elseBody()
 ```
 
 This is __bad__:
 
 ```run-kotlin
 if (condition)
-    body();  // bad!
+    body(); 
+else
+    elseBody()
+
+if (condition) body()
+else elseBody()
+
+if (condition) {
+    body()
+} else elseBody()
+```
+
+This rule is also applied to `when` branches. All the branches should be written in one style. If one branch needs brackets, then brackets should be added to other ones too.
+```run-kotlin
+// good
+when {
+    conditionOne -> branchBody()
+	conditionTwo -> branchBodyTwo()
+}
+// good
+when {
+    conditionOne -> {
+	    branchBody()
+	}
+	conditionTwo -> {
+	    branchBodyTwo()
+	}
+}
+
+// bad
+when {
+    conditionOne -> {
+	    branchBody()
+	}
+	conditionTwo -> branchBodyTwo()
+}
 ```
 
 ### 2.2.6 Annotations
@@ -223,6 +268,7 @@ According to the Android code style guide, the standard practices for some of th
 
 * `@Suppress`: The @Suppress annotation should only be used under circumstances where it is impossible to eliminate a warning. If a warning passes this "impossible to eliminate" test, the @SuppressWarnings annotation must be used, so as to ensure that all warnings reflect actual problems in the code.
 
+The best practice here is also to leave some comments why you use this annotation.
 More information about annotation guidelines can be found [here](http://source.android.com/source/code-style.html#use-standard-java-annotations).
 
 #### 2.2.6.2 Annotations style
@@ -263,13 +309,6 @@ The ordering of import statements is:
 2. Imports from third parties (com, junit, net, org)
 3. java and javax
 4. Same project imports
-
-To exactly match the IDE settings, the imports should be:
-
-* Alphabetically ordered within each grouping, with capital letters before lower case letters (e.g. Z before a).
-* There should be a blank line between each major grouping (android, com, junit, net, org, java, javax).
-
-More info [here](https://source.android.com/source/code-style.html#limit-variable-scope)
 
 ### 2.2.9 Logging guidelines
 
@@ -316,7 +355,7 @@ There is no single correct solution for this but using a __logical__ and __consi
 
 1. Constants
 2. Injected objects
-3. ViewBinding classes   
+3. ViewBinding classes
 4. Fields
 5. Constructors
 6. Override methods and callbacks (public or private)
@@ -403,9 +442,9 @@ When using one of these components, you __must__ define the keys as a `const val
 | Element            | Field Name Prefix  |
 | -----------------  | -----------------  |
 | SharedPreferences  | `KEY_`             |
-| Bundle             | `EXTRA_`           |
-| Fragment Arguments | `EXTRA_`           |
-| Intent Extra       | `EXTRA_`           |
+| Bundle             | `ARG_`           |
+| Fragment Arguments | `ARG_`           |
+| Intent Extra       | `ARG)`           |
 | Request Key        | `EXTRA_REQUEST_KEY`|
 | Intent Action      | `ACTION_`          |
 
@@ -510,6 +549,126 @@ loadPicture(
  )
 ```
 
+### 2.2.16 When and If usages
+The general rule of the thumb here is to understand what how many expressions you need to check and of what type are they.
+If you have <= 2 boolean checks, then you can use `if`.
+If you have > 2 boolean checks, please use when for better readablity.
+```run-kotlin
+// good
+if (value.isNotEmpty()) {
+    doStuff()
+} else {
+    doElseStuff()
+}
+// good
+if (value.isEmpty()) {
+    doStuff()
+} else if (value.size == 5) {
+    doElseStuff()
+}
+
+// bad
+if (value.isEmpty()) {
+    doStuff()
+} else if (value.size == 5) {
+    doElseStuff()
+} else {
+    doElseElseStuff()
+}
+
+// good
+when {
+    value.isEmpty() -> //...
+	value.size == 5 -> //...
+	else -> // ...
+}
+```
+
+When working with Enums or sealed instances, when is always preffered with >= 2 checks
+```run-kotlin
+// good
+if (token == Token.Active) {
+    doStuff()
+}
+
+// bad
+if (token == Token.Active) {
+    doStuff()
+} else if (token == Token.Disabled) {
+   doElseStuff()
+}
+
+// good
+when (token){
+    is Token.Active -> //...
+	is Token.Disabled -> //...
+}
+```
+
+### 2.2.17 Expression body usage
+
+1. If function or method return type is `Unit` - expression body **is not allowed** and block body must be used.
+
+```kotlin-run
+// not allowed
+fun methodExample(params: List<Any>) = require(params.isNotEmpty()) { "Params should not be empty" }
+
+// good
+fun methodExample(params: List<Any>) { 
+    require(params.isNotEmpty()) { "Params should not be empty" }
+}
+```
+
+2. When using expression body, adding explicit type to function or method signtature is mandatory.
+
+```kotlin-run
+// not allowed
+fun check(params: List<Any>) = 
+    params.filterInstance<String>
+        .map { it.toUpperCase }
+
+// good
+fun castToUpperCase(args: List<Any>): List<String> = 
+    params.filterInstance<String>
+        .map { it.toUpperCase }
+```
+
+3. Function or method expression body formatting choice is up to a developer.
+
+### 2.2.18 Scope functions usage
+
+`with` - is allowed to use when there are > 2 calls on a passed instance.
+`apply` - TBD
+`run` - TBD
+`let` - TBD
+`also` - TBD
+
+### 2.2.19 Lambda expressions
+
+If lambda with one parameter doesn't have lambdas inside, it's allowed to use implicit `it`.
+If lambda with one parameter does have lambdas inside with their body, naming each `it` is mandatory.
+```run-kotlin
+// good
+tokenValue?.let {
+    activate(it)
+}
+
+// bad
+tokenValue?.let {
+    activate(it, onResult = { 
+        view?.showResult(it)
+    })
+}
+// good
+tokenValue?.let { token ->
+    activate(token, onResult = { tokenActivationResult ->
+        view?.showResult(tokenActivationResult)
+    })
+}
+```
+
+
+
 ## 2.3 XML style rules
 
 ### 2.3.1 Use self closing tags
@@ -543,13 +702,13 @@ Resource IDs and names are written in __lowercase_underscore__.
 
 #### 2.3.2.1 ID naming
 
-IDs should be postfixed with the name of the element in lowercase underscore. In general it should be camelCase. For example:
+IDs should be postfixed with the name of the element in lowercase underscore. In general it should be snake_case. For example:
 
 
 | Element            | Postfix           |
 | -----------------  | ----------------- |
-| `TextView`         | `textView`        |
-| `ImageView`        | `imageView`       |
+| `TextView`         | `text_view`        |
+| `ImageView`        | `image_view`       |
 | `Button`           | `button`          |
 | `Menu`             | `menu`            |
 
@@ -557,13 +716,13 @@ Image view example:
 
 ```xml
 <ImageView
-    android:id="@+id/profileImageView"
+    android:id="@+id/profile_image_view"
     android:layout_width="wrap_content"
     android:layout_height="wrap_content" />
 ```
 ```xml
 <TextView
-    android:id="@+id/profileTextView"
+    android:id="@+id/profile_text_view"
     android:layout_width="wrap_content"
     android:layout_height="wrap_content" />
 ```
@@ -573,14 +732,14 @@ Menu example:
 ```xml
 <menu>
 	<item
-        android:id="@+id/menuDone"
+        android:id="@+id/done_menu"
         android:title="Done" />
 </menu>
 ```
 
 #### 2.3.2.2 Strings
 
-String names start with a prefix that identifies the section they belong to. For example `auth_email_hint` or `auth_name_hint`. 
+String names start with a prefix that identifies the section they belong to. For example `auth_email_hint` or `auth_name_hint`.
 If a string __doesn't belong__ to any section, then you should follow the rules below:
 
 
@@ -615,12 +774,12 @@ Test classes should match the name of the class the tests are targeting, followe
 
 Test methods are annotated with `@Test` and should generally start with the name of the method that is being tested, followed by a precondition and/or expected behaviour.
 
-* Template: 
+* Template:
 ```
   @Test 
   fun methodNamePreconditionExpectedBehaviour()
 ```
-* Example: 
+* Example:
 ```
   @Test 
   fun signInWithEmptyEmailFails()
