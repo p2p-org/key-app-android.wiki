@@ -53,7 +53,7 @@ Naming conventions for selector states:
 
 #### 1.2.2.2 Layout files
 
-Layout files should match the name of the Android components that they are intended for but moving the top level component name to the beginning. For example, if we are creating a layout for the `SignInActivity`, the name of the layout file should be `activity_sign_in.xml`.
+Layout files should match the name of the Android components that they are intended for but move the top-level component name to the beginning. For example, if we are creating a layout for the `SignInActivity`, the name of the layout file should be `activity_sign_in.xml`.
 
 | Component        | Class Name             | Layout Name                   |
 | ---------------- | ---------------------- | ----------------------------- |
@@ -66,7 +66,7 @@ Layout files should match the name of the Android components that they are inten
 
 A slightly different case is when we are creating a layout that is going to be inflated by an `Adapter`, e.g to populate a `RecyclerView`. In this case, the name of the layout should start with `item_`.
 
-Note that there are cases where these rules will not be possible to apply. For example, when creating layout files that are intended to be part of other layouts. In this case you should use the prefix `partial_`.
+Note that there are cases where these rules will not be possible to apply. For example, when creating layout files that are intended to be part of other layouts. In this case, you should use the prefix `partial_`.
 
 #### 1.2.2.3 Menu files
 
@@ -94,7 +94,7 @@ fun setServerPort(value: String) {
 }
 ```
 
-_While you may think that your code will never encounter this error condition or that it is not important to handle it, ignoring exceptions like above creates mines in your code for someone else to trip over some day. You must handle every Exception in your code in some principled way. The specific handling varies depending on the case._ - ([Android code style guidelines](https://source.android.com/source/code-style.html))
+_While you may think that your code will never encounter this error condition or that it is not important to handle it, ignoring exceptions like above creates mines in your code for someone else to trip over someday. You must handle every Exception in your code in some principled way. The specific handling varies depending on the case._ - ([Android code style guidelines](https://source.android.com/source/code-style.html))
 
 At least add timber logs:
 ```run-kotlin
@@ -136,7 +136,7 @@ See the reason why and some alternatives [here](https://source.android.com/sourc
 _We don't use finalizers. There are no guarantees as to when a finalizer will be called, or even that it will be called at all. In most cases, you can do what you need from a finalizer with good exception handling. If you absolutely need it, define a `close()` method (or the like) and document exactly when that method needs to be called. See `InputStream` for an example. In this case it is appropriate but not required to print a short log message from the finalizer, as long as it is not expected to flood the logs._ - ([Android code style guidelines](https://source.android.com/source/code-style.html#dont-use-finalizers))
 
 
-### 2.1.4 Fully qualify imports
+### 2.1.4 Fully qualified imports
 
 This is bad: `import foo.*;`
 
@@ -152,9 +152,9 @@ Fields should be defined at the __top of the file__ and they should follow the n
 
 * Other fields start with a lower case letter.
 * Static final fields (constants) are ALL_CAPS_WITH_UNDERSCORES.
-* Companion object should be place at the top of the class
-* Some common static variables should be place above the class
-* Public static variables should be places in companion object
+* Companion object should be placed at the top of the class
+* Some common static variables should be placed above the class
+* Public static variables should be placed in companion object
 
 Example:
 
@@ -239,24 +239,24 @@ This rule is also applied to `when` branches. All the branches should be written
 // good
 when {
     conditionOne -> branchBody()
-	conditionTwo -> branchBodyTwo()
+    conditionTwo -> branchBodyTwo()
 }
 // good
 when {
     conditionOne -> {
-	    branchBody()
-	}
-	conditionTwo -> {
-	    branchBodyTwo()
-	}
+        branchBody()
+    }
+    conditionTwo -> {
+        branchBodyTwo()
+    }
 }
 
 // bad
 when {
     conditionOne -> {
-	    branchBody()
-	}
-	conditionTwo -> branchBodyTwo()
+	branchBody()
+    }
+    conditionTwo -> branchBodyTwo()
 }
 ```
 
@@ -266,9 +266,9 @@ when {
 
 According to the Android code style guide, the standard practices for some of the predefined annotations in Java are:
 
-* `@Suppress`: The @Suppress annotation should only be used under circumstances where it is impossible to eliminate a warning. If a warning passes this "impossible to eliminate" test, the @SuppressWarnings annotation must be used, so as to ensure that all warnings reflect actual problems in the code.
+* `@Suppress`: The @Suppress annotation should only be used under circumstances where it is impossible to eliminate a warning. If a warning passes this "impossible to eliminate" test, the @SuppressWarnings annotation must be used, to ensure that all warnings reflect actual problems in the code.
 
-The best practice here is also to leave some comments why you use this annotation.
+The best practice here is also to leave some comments on why you use this annotation.
 More information about annotation guidelines can be found [here](http://source.android.com/source/code-style.html#use-standard-java-annotations).
 
 #### 2.2.6.2 Annotations style
@@ -444,7 +444,7 @@ When using one of these components, you __must__ define the keys as a `const val
 | SharedPreferences  | `KEY_`             |
 | Bundle             | `ARG_`           |
 | Fragment Arguments | `ARG_`           |
-| Intent Extra       | `ARG)`           |
+| Intent Extra       | `ARG_`           |
 | Request Key        | `EXTRA_REQUEST_KEY`|
 | Intent Action      | `ACTION_`          |
 
@@ -552,7 +552,7 @@ loadPicture(
 ### 2.2.16 When and If usages
 The general rule of the thumb here is to understand what how many expressions you need to check and of what type are they.
 If you have <= 2 boolean checks, then you can use `if`.
-If you have > 2 boolean checks, please use when for better readablity.
+If you have > 2 boolean checks, please use `when` for better readablity.
 ```run-kotlin
 // good
 if (value.isNotEmpty()) {
@@ -579,12 +579,12 @@ if (value.isEmpty()) {
 // good
 when {
     value.isEmpty() -> //...
-	value.size == 5 -> //...
-	else -> // ...
+    value.size == 5 -> //...
+    else -> // ...
 }
 ```
 
-When working with Enums or sealed instances, when is always preffered with >= 2 checks
+When working with Enums or sealed instances, `when` is always preferred with >= 2 checks
 ```run-kotlin
 // good
 if (token == Token.Active) {
@@ -595,13 +595,13 @@ if (token == Token.Active) {
 if (token == Token.Active) {
     doStuff()
 } else if (token == Token.Disabled) {
-   doElseStuff()
+    doElseStuff()
 }
 
 // good
-when (token){
+when (token) {
     is Token.Active -> //...
-	is Token.Disabled -> //...
+    is Token.Disabled -> //...
 }
 ```
 
@@ -619,7 +619,7 @@ fun methodExample(params: List<Any>) {
 }
 ```
 
-2. When using expression body, adding explicit type to function or method signtature is mandatory.
+2. When using expression body, adding explicit return type to function or method signature is mandatory.
 
 ```kotlin-run
 // not allowed
