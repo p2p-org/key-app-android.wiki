@@ -106,11 +106,11 @@ fun setServerPort(value: String) {
     }
     // or
     kotlin.runCatching {
-	    serverPort = Integer.parseInt(value)
-	}
-	    .onFailure { e ->
-		    Timber.e(e, "Error parsing integer")
-		}
+        serverPort = Integer.parseInt(value)
+    }
+	.onFailure { e ->
+	    Timber.e(e, "Error parsing integer")
+        }
 }
 ```
 
@@ -165,7 +165,7 @@ class MyClass {
 
     companion object {
         const val DELAY_IN_MS = 500L
-		const val EXTRA_VALUE_2 = "EXTRA_VALUE_2" // good
+	const val EXTRA_VALUE_2 = "EXTRA_VALUE_2" // good
     }
 
     // do smth
@@ -405,7 +405,7 @@ If your class is extending an __Android component__ such as an Activity or a Fra
 ```run-kotlin
 class MainActivity : {
 
-	//Order matches Activity lifecycle
+    //Order matches Activity lifecycle
     override fun onCreate() {}
 
     override fun onResume() {}
@@ -442,9 +442,9 @@ When using one of these components, you __must__ define the keys as a `const val
 | Element            | Field Name Prefix  |
 | -----------------  | -----------------  |
 | SharedPreferences  | `KEY_`             |
-| Bundle             | `ARG_`           |
-| Fragment Arguments | `ARG_`           |
-| Intent Extra       | `ARG_`           |
+| Bundle             | `ARG_`             |
+| Fragment Arguments | `ARG_`             |
+| Intent Extra       | `ARG_`             |
 | Request Key        | `EXTRA_REQUEST_KEY`|
 | Intent Action      | `ACTION_`          |
 
@@ -707,8 +707,8 @@ IDs should be postfixed with the name of the element in lowercase underscore. In
 
 | Element            | Postfix           |
 | -----------------  | ----------------- |
-| `TextView`         | `text_view`        |
-| `ImageView`        | `image_view`       |
+| `TextView`         | `text_view`       |
+| `ImageView`        | `image_view`      |
 | `Button`           | `button`          |
 | `Menu`             | `menu`            |
 
