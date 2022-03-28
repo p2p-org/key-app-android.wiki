@@ -363,6 +363,41 @@ There is no single correct solution for this but using a __logical__ and __consi
 8. Private methods
 9. Inner classes or interfaces
 
+Lifecycle methods from Android SDK should be placed close to each other without private methods or fields in between.
+In other cases private methods should be ordered in such a way so that they read like a story that doesn't cause the reader to need to jump around the code too much. It's better to place private methods to the nearest place where they are used. This is a more sensible way to organize code rather than by access modifier.
+
+
+```kotlin
+private const val ARG_NAME = "ARG_NAME"
+
+class MyFragment : Fragment() {
+  companion object { 
+      fun create(name: String): MyFragment = MyFragment().withArgs(ARG_NAME, name)
+  }
+
+  // public
+  var somePublicVal: String = "example"
+  // injected fields
+  private val presenter: MyPresenter by inject()
+  // view binding
+  private val binding: FragmentBinding by viewBinding()
+  // other fields
+  private val adapter: MyListAdapter = MyListAdapter()
+
+  // lifecycle methods
+  override fun onCreate() { 
+   // ...
+  }
+
+  override fun onPause() { 
+   // ...
+  }
+
+  override fun onDestroy() { 
+   // ...
+  }
+```
+
 Example:
 
 ```run-kotlin
