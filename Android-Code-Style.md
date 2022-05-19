@@ -644,7 +644,7 @@ when (token) {
 
 1. If function or method return type is `Unit` - expression body **is not allowed** and block body must be used.
 
-```kotlin-run
+```kotlin
 // not allowed
 fun methodExample(params: List<Any>) = require(params.isNotEmpty()) { "Params should not be empty" }
 
@@ -656,7 +656,7 @@ fun methodExample(params: List<Any>) {
 
 2. When using expression body, adding explicit return type to function or method signature is mandatory.
 
-```kotlin-run
+```kotlin
 // not allowed
 fun check(params: List<Any>) = 
     params.filterInstance<String>
@@ -672,11 +672,31 @@ fun castToUpperCase(args: List<Any>): List<String> =
 
 ### 2.2.18 Scope functions usage
 
-`with` - is allowed to use when there are > 2 calls on a passed instance.
-`apply` - TBD
-`run` - TBD
-`let` - TBD
-`also` - TBD
+`with` - is allowed to use when there are >= 2 calls on a passed instance. Used for grouping function calls on an object.
+
+```kotlin
+with (binding) {
+    textView.setText(text)
+    imageView.isVisible = false
+}
+```
+
+`apply` - used for object configuration.
+
+```kotlin
+val intent = Intent().apply {
+    action = intentAction
+    data = Uri.parse(intentData)
+}
+```
+
+`let` - used for executing a lambda on non-null objects
+
+```kotlin
+val greeting = Person().name?.let {
+    "Hi, $it!"
+}
+```
 
 ### 2.2.19 Lambda expressions
 
