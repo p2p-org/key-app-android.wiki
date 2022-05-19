@@ -86,7 +86,7 @@ Resource files in the values folder should be __plural__, e.g. `strings.xml`, `s
 
 You must never do the following:
 
-```run-kotlin
+```kotlin
 fun setServerPort(value: String) {
     try {
         serverPort = Integer.parseInt(value);
@@ -97,7 +97,7 @@ fun setServerPort(value: String) {
 _While you may think that your code will never encounter this error condition or that it is not important to handle it, ignoring exceptions like above creates mines in your code for someone else to trip over someday. You must handle every Exception in your code in some principled way. The specific handling varies depending on the case._ - ([Android code style guidelines](https://source.android.com/source/code-style.html))
 
 At least add timber logs:
-```run-kotlin
+```kotlin
 fun setServerPort(value: String) {
     try {
         serverPort = Integer.parseInt(value);
@@ -120,7 +120,7 @@ See alternatives [here](https://source.android.com/source/code-style.html#dont-i
 
 You should not do this:
 
-```run-kotlin
+```kotlin
 try {
     someComplicatedIOFunction();
 } catch (e: Throwable) {
@@ -158,7 +158,7 @@ Fields should be defined at the __top of the file__ and they should follow the n
 
 Example:
 
-```run-kotlin
+```kotlin
 private const val EXTRA_VALUE = "EXTRA_VALUE" // good
 const val EXTRA_VALUE_2 = "EXTRA_VALUE_2" // don't do this!
 class MyClass {
@@ -185,7 +185,7 @@ class MyClass {
 
 Use __4 space__ indents for blocks:
 
-```run-kotlin
+```kotlin
 if (x == 1) {
     x++;
 }
@@ -195,7 +195,7 @@ if (x == 1) {
 
 Braces go on the same line as the code before them.
 
-```run-kotlin
+```kotlin
 class MyClass {
     fun function(): Int {
         if (something) {
@@ -213,14 +213,14 @@ Braces around the statements are required unless the condition and the body fit 
 
 If the condition and the body fit on one line and that line is shorter than the max line length, then braces are not required, e.g.
 
-```run-kotlin
+```kotlin
 // good
 if (condition) body() else elseBody()
 ```
 
 This is __bad__:
 
-```run-kotlin
+```kotlin
 if (condition)
     body(); 
 else
@@ -235,7 +235,7 @@ if (condition) {
 ```
 
 This rule is also applied to `when` branches. All the branches should be written in one style. If one branch needs brackets, then brackets should be added to other ones too.
-```run-kotlin
+```kotlin
 // good
 when {
     conditionOne -> branchBody()
@@ -277,7 +277,7 @@ __Classes, Methods and Constructors__
 
 When annotations are applied to a class, method, or constructor, they are listed after the documentation block and should appear as __one annotation per line__ .
 
-```run-kotlin
+```kotlin
 /* This is the documentation block about the class */
 @AnnotationA
 @AnnotationB
@@ -288,7 +288,7 @@ __Fields__
 
 Annotations applying to fields should be listed __on the different line__, unless the line reaches the maximum line length.
 
-```run-kotlin
+```kotlin
 @Mock 
 private val dataManager: DataManager
 ```
@@ -322,7 +322,7 @@ Use the logging methods provided by the `Timber` class to print out error messag
 
 As a general rule, we use the class name as tag and we define it as a `static final` field at the top of the file. For example:
 
-```run-kotlin
+```kotlin
 class MyClass {
     private const val TAG = MyClass::class.simpleName
 
@@ -336,12 +336,12 @@ VERBOSE and DEBUG logs __must__ be disabled on release builds. It is also recomm
 
 To only show logs on debug builds:
 
-```run-kotlin
+```kotlin
 if (BuildConfig.DEBUG) Timber.tag(TAG).d("The value of x is " + x);
 ```
 
 Logging errors:
-```run-kotlin
+```kotlin
     try {
         //do smth
     } catch(e: Throwable) {
@@ -400,7 +400,7 @@ class MyFragment : Fragment() {
 
 Example:
 
-```run-kotlin
+```kotlin
 class MainActivity : Activity {
 
     companion object {
@@ -437,7 +437,7 @@ class MainActivity : Activity {
 
 If your class is extending an __Android component__ such as an Activity or a Fragment, it is a good practice to order the override methods so that they __match the component's lifecycle__. For example, if you have an Activity that implements `onCreate()`, `onDestroy()`, `onPause()` and `onResume()`, then the correct order is:
 
-```run-kotlin
+```kotlin
 class MainActivity : {
 
     //Order matches Activity lifecycle
@@ -460,7 +460,7 @@ The opposite case are __callback__ interfaces that should always be the __last__
 
 Examples:
 
-```run-kotlin
+```kotlin
 // Context always goes first
 fun loadUser(context: Context, userId: Int) : User
 
@@ -487,7 +487,7 @@ Note that the arguments of a Fragment - `Fragment.arguments` - are also a Bundle
 
 Example:
 
-```run-kotlin
+```kotlin
 // Note the value of the field is the same as the name to avoid duplication issues
 const val EXTRA_EMAIL = "EXTRA_EMAIL"
 const val EXTRA_AGE = "EXTRA_AGE"
@@ -506,7 +506,7 @@ When a `Fragment` expects arguments, it should provide a public static method th
 
 For Fragments it is named `create()` and handles the creation of the Fragment with the right arguments:
 
-```run-kotlin
+```kotlin
 companion object {
     fun create(user: User): UserFragment =
        UserFragment().withArgs(EXTRA_USER to user)
@@ -537,7 +537,7 @@ __Break at operators__
 
 When the line is broken at an operator, the break comes __before__ the operator. For example:
 
-```run-kotlin
+```kotlin
 val longName = anotherVeryLongVariable + anEvenLongerOne - thisRidiculousLongOne
         + theFinalOne;
 ```
@@ -546,7 +546,7 @@ __Assignment Operator Exception__
 
 An exception to the `break at operators` rule is the assignment operator `=`, where the line break should happen __after__ the operator.
 
-```run-kotlin
+```kotlin
 val longName =
         anotherVeryLongVariable + anEvenLongerOne - thisRidiculousLongOne + theFinalOne;
 ```
@@ -555,11 +555,11 @@ __Method chain case__
 
 When multiple methods are chained in the same line - for example when using Builders - every call to a method should go in its own line, breaking the line before the `.`
 
-```run-kotlin
+```kotlin
 Picasso.with(context).load("http://ribot.co.uk/images/sexyjoe.jpg").into(imageView);
 ```
 
-```run-kotlin
+```kotlin
 Picasso.with(context)
         .load("http://ribot.co.uk/images/sexyjoe.jpg")
         .into(imageView);
@@ -570,11 +570,11 @@ __Long parameters case__
 When a method has many parameters or its parameters are very long, we should break the line after every comma `,`
 and use named parameters
 
-```run-kotlin
+```kotlin
 loadPicture(context, "http://ribot.co.uk/images/sexyjoe.jpg", profileImageView, listener, "Title of the picture");
 ```
 
-```run-kotlin
+```kotlin
 loadPicture(
     context = context,
     url = "http://ribot.co.uk/images/sexyjoe.jpg",
@@ -588,7 +588,7 @@ loadPicture(
 The general rule of the thumb here is to understand what how many expressions you need to check and of what type are they.
 If you have <= 2 boolean checks, then you can use `if`.
 If you have > 2 boolean checks, please use `when` for better readablity.
-```run-kotlin
+```kotlin
 // good
 if (value.isNotEmpty()) {
     doStuff()
@@ -620,7 +620,7 @@ when {
 ```
 
 When working with Enums or sealed instances, `when` is always preferred with >= 2 checks
-```run-kotlin
+```kotlin
 // good
 if (token == Token.Active) {
     doStuff()
@@ -682,7 +682,7 @@ fun castToUpperCase(args: List<Any>): List<String> =
 
 If lambda with one parameter doesn't have lambdas inside, it's allowed to use implicit `it`.
 If lambda with one parameter does have lambdas inside with their body, naming each `it` is mandatory.
-```run-kotlin
+```kotlin
 // good
 tokenValue?.let {
     activate(it)
