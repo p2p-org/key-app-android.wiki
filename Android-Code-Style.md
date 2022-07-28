@@ -757,10 +757,10 @@ Resource IDs and names are written in __lowercase_underscore__.
 
 #### 2.3.2.1 ID naming
 
-IDs should be postfixed with the name of the element in lowercase underscore. In general it should be snake_case. For example:
+IDs should be prefixed with the name of the element in lowercase underscore. In general it should be snake_case. For example:
 
 
-| Element            | Postfix           |
+| Element            | Prefix           |
 | -----------------  | ----------------- |
 | `TextView`         | `text_view`       |
 | `ImageView`        | `image_view`      |
@@ -771,13 +771,13 @@ Image view example:
 
 ```xml
 <ImageView
-    android:id="@+id/profile_image_view"
+    android:id="@+id/image_view_profile"
     android:layout_width="wrap_content"
     android:layout_height="wrap_content" />
 ```
 ```xml
 <TextView
-    android:id="@+id/profile_text_view"
+    android:id="@+id/text_view_profile"
     android:layout_width="wrap_content"
     android:layout_height="wrap_content" />
 ```
@@ -787,7 +787,7 @@ Menu example:
 ```xml
 <menu>
 	<item
-        android:id="@+id/done_menu"
+        android:id="@+id/menu_done"
         android:title="Done" />
 </menu>
 ```
