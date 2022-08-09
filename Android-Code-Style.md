@@ -765,6 +765,7 @@ IDs should be prefixed with the name of the element in lowercase underscore. In 
 | `TextView`         | `text_view`       |
 | `ImageView`        | `image_view`      |
 | `Button`           | `button`          |
+| `include`          | `layout`
 | `Menu`             | `menu`            |
 
 Image view example:
@@ -780,6 +781,13 @@ Image view example:
     android:id="@+id/text_view_profile"
     android:layout_width="wrap_content"
     android:layout_height="wrap_content" />
+```
+```xml
+<include
+    android:id="@+id/layout_toolbar"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    layout="@layout/layout_toolbar" />
 ```
 
 Menu example:
