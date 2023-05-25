@@ -734,7 +734,7 @@ This is good:
 
 ```xml
 <TextView
-	android:id="@+id/profileTextView"
+	android:id="@+id/textViewProfile"
 	android:layout_width="wrap_content"
 	android:layout_height="wrap_content" />
 ```
@@ -744,7 +744,7 @@ This is __bad__ :
 ```xml
 <!-- Don\'t do this! -->
 <TextView
-    android:id="@+id/profileTextView"
+    android:id="@+id/textViewProfile"
     android:layout_width="wrap_content"
     android:layout_height="wrap_content" >
 </TextView>
@@ -762,8 +762,8 @@ IDs should be prefixed with the name of the element in lowercase underscore. In 
 
 | Element            | Prefix           |
 | -----------------  | ----------------- |
-| `TextView`         | `text_view`       |
-| `ImageView`        | `image_view`      |
+| `TextView`         | `textView`       |
+| `ImageView`        | `imageView`      |
 | `Button`           | `button`          |
 | `include`          | `layout`
 | `Menu`             | `menu`            |
@@ -772,19 +772,19 @@ Image view example:
 
 ```xml
 <ImageView
-    android:id="@+id/image_view_profile"
+    android:id="@+id/imageViewProfile"
     android:layout_width="wrap_content"
     android:layout_height="wrap_content" />
 ```
 ```xml
 <TextView
-    android:id="@+id/text_view_profile"
+    android:id="@+id/textViewProfile"
     android:layout_width="wrap_content"
     android:layout_height="wrap_content" />
 ```
 ```xml
 <include
-    android:id="@+id/layout_toolbar"
+    android:id="@+id/layoutToolbar"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     layout="@layout/layout_toolbar" />
@@ -795,7 +795,7 @@ Menu example:
 ```xml
 <menu>
 	<item
-        android:id="@+id/menu_done"
+        android:id="@+id/menuDone"
         android:title="Done" />
 </menu>
 ```
