@@ -159,13 +159,13 @@ Fields should be defined at the __top of the file__ and they should follow the n
 Example:
 
 ```kotlin
-private const val EXTRA_VALUE = "EXTRA_VALUE" // good
-const val EXTRA_VALUE_2 = "EXTRA_VALUE_2" // don't do this!
+private const val ARG_VALUE = "ARG_VALUE" // good
+const val ARG_VALUE_2 = "ARG_VALUE_2" // don't do this!
 class MyClass {
 
     companion object {
         const val DELAY_IN_MS = 500L
-	const val EXTRA_VALUE_2 = "EXTRA_VALUE_2" // good
+	const val ARG_VALUE_2 = "ARG_VALUE_2" // good
     }
 
     // do smth
@@ -480,7 +480,7 @@ When using one of these components, you __must__ define the keys as a `const val
 | Bundle             | `ARG_`             |
 | Fragment Arguments | `ARG_`             |
 | Intent Extra       | `ARG_`             |
-| Request Key        | `EXTRA_REQUEST_KEY`|
+| Request Key        | `KEY_REQUEST`|
 | Intent Action      | `ACTION_`          |
 
 Note that the arguments of a Fragment - `Fragment.arguments` - are also a Bundle. However, because this is a quite common use of Bundles, we define a different prefix for them.
@@ -489,10 +489,10 @@ Example:
 
 ```kotlin
 // Note the value of the field is the same as the name to avoid duplication issues
-const val EXTRA_EMAIL = "EXTRA_EMAIL"
-const val EXTRA_AGE = "EXTRA_AGE"
-const val EXTRA_USER_ID = "EXTRA_USER_ID"
-const val EXTRA_SURNAME = "EXTRA_SURNAME"
+const val ARG_EMAIL = "ARG_EMAIL"
+const val ARG_AGE = "ARG_AGE"
+const val ARG_USER_ID = "ARG_USER_ID"
+const val ARG_SURNAME = "ARG_SURNAME"
 
 // Intent-related items use full package name as value
 const val ACTION_OPEN_USER = "com.myapp.action.ACTION_OPEN_USER"
@@ -509,7 +509,7 @@ For Fragments it is named `create()` and handles the creation of the Fragment wi
 ```kotlin
 companion object {
     fun create(user: User): UserFragment =
-       UserFragment().withArgs(EXTRA_USER to user)
+       UserFragment().withArgs(ARG_USER to user)
 }
 ```
 
