@@ -757,7 +757,7 @@ Resource IDs and names are written in __lowercase_underscore__.
 
 #### 2.3.2.1 ID naming
 
-IDs should be prefixed with the name of the element in lowercase underscore. In general it should be snake_case. For example:
+IDs should be prefixed with the name of the element in camel case. In general it should be cameCase. For example:
 
 
 | Element            | Prefix           |
@@ -784,10 +784,16 @@ Image view example:
 ```
 ```xml
 <include
-    android:id="@+id/layoutToolbar"
+    android:id="@+id/includeToolbar"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     layout="@layout/layout_toolbar" />
+```
+```xml
+<ConstraintLayout
+    android:id="@+id/containerRoot"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content" />
 ```
 
 Menu example:
